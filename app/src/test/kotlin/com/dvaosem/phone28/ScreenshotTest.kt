@@ -498,10 +498,13 @@ class ScreenshotTest {
         contactsProvider.writes.clear()
         openCard(listOf("Eva", "Adam").joinToString("") { "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:$it\r\nTEL:0900123456\r\nEND:VCARD\r\n" })
         val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
-        assertEquals(emptyList<String>(), contactsProvider.writes)
+        // looking for the accounts leaves nothing behind, but nobody is saved before the answer
+        assertTrue(contactsProvider.writes.toString(), contactsProvider.writes.none { it.startsWith("insert /data") })
         dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
         settle()
-        assertEquals(contactsProvider.writes.toString(), 6, contactsProvider.writes.size)
+        val saved = contactsProvider.writes.filter { it.startsWith("insert /data") }
+        assertEquals(contactsProvider.writes.toString(), 4, saved.size)
+        assertTrue(saved.toString(), saved.any { it.contains("data2=Eva") } && saved.any { it.contains("data2=Adam") })
     }
 
     @Test
