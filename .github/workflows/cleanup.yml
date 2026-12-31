@@ -34,10 +34,13 @@ jobs:
           done < releases.txt
           gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/build-" -q '.[].ref' > tags.txt
           while read -r ref; do
-            if [ "$ref" != "refs/tags/$keep" ]; then echo "$ref"; gh api -X DELETE "repos/$GH_REPO/git/$ref"; fi
+            if [ "$ref" != "refs/tags/$keep" ]; then echo "$ref"; gh api -X DELETE "repos/$GH_REPO/git/$ref" || echo "already gone"; fi
           done < tags.txt
           gh api --paginate "repos/$GH_REPO/actions/artifacts?per_page=100" -q '.artifacts[] | "\(.id) \(.workflow_run.head_sha)"' > files.txt
           while read -r id sha; do
-            if [ "$sha" != "$main" ]; then echo "test files $id"; gh api -X DELETE "repos/$GH_REPO/actions/artifacts/$id"; fi
+            if [ "$sha" != "$main" ]; then echo "test files $id"; gh api -X DELETE "repos/$GH_REPO/actions/artifacts/$id" || echo "already gone"; fi
           done < files.txt
-          echo "Left:"; gh api "repos/$GH_REPO/git/matching-refs/tags/" -q '.[].ref'
+          sleep 10
+          left=$(gh api "repos/$GH_REPO/git/matching-refs/tags/" -q '.[].ref')
+          echo "Left: $left"
+          [ "$left" = "refs/tags/$keep" ]
