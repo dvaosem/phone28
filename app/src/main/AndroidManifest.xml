@@ -120,6 +120,25 @@
             android:windowSoftInputMode="stateHidden|adjustResize" />
 
         <activity
+            android:name=".activities.VcardActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
+            android:label="@string/card_open"
+            android:theme="@style/Theme.Transparent">
+
+            <intent-filter android:label="@string/app_launcher_name">
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.SEND" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:mimeType="text/vcard" />
+                <data android:mimeType="text/x-vcard" />
+                <data android:mimeType="text/directory" />
+            </intent-filter>
+        </activity>
+
+        <activity
             android:name=".activities.DuplicatesActivity"
             android:exported="false"
             android:label="@string/duplicates"

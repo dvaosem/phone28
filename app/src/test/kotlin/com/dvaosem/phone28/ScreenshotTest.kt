@@ -467,6 +467,43 @@ class ScreenshotTest {
         assertTrue(again.isFinishing)
     }
 
+    private fun openCard(text: String): org.robolectric.android.controller.ActivityController<org.fossify.phone.activities.VcardActivity> {
+        val file = File(app.cacheDir, "card.vcf").apply { writeText(text) }
+        val intent = Intent(Intent.ACTION_VIEW).setDataAndType(Uri.fromFile(file), "text/x-vcard").setPackage(app.packageName)
+        assertEquals(1, app.packageManager.queryIntentActivities(Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse("content://a/b"), "text/x-vcard").setPackage(app.packageName), 0).size)
+        return Robolectric.buildActivity(org.fossify.phone.activities.VcardActivity::class.java, intent).setup().also { settle() }
+    }
+
+    @Test
+    fun cardIsOpenedAndSaved() {
+        val opened = openCard("BEGIN:VCARD\nVERSION:3.0\nN:Jaseň;Peter;;;\nFN:Peter Jaseň\nORG:Pekáreň\nTEL;TYPE=WORK,CELL:+421900111222\nEMAIL;TYPE=WORK:peter@example.com\nEND:VCARD\n").get()
+        assertTrue(opened.isFinishing)
+        val next = shadowOf(opened).nextStartedActivity
+        assertEquals(EditContactActivity::class.java.name, next.component!!.className)
+        val activity = Robolectric.buildActivity(EditContactActivity::class.java, next).setup().get()
+        settle()
+        shoot(activity, "42_card")
+        contactsProvider.writes.clear()
+        activity.findViewById<View>(R.id.edit_save).performClick()
+        settle()
+        val writes = contactsProvider.writes
+        assertEquals(writes.toString(), 5, writes.size)
+        assertTrue(writes.toString(), writes.any { it.contains("data2=Peter") && it.contains("data3=Jaseň") })
+        assertTrue(writes.toString(), writes.any { it.contains("data1=+421900111222") })
+        assertTrue(writes.toString(), writes.any { it.contains("data1=peter@example.com") })
+    }
+
+    @Test
+    fun moreCardsAreSavedAfterAQuestion() {
+        contactsProvider.writes.clear()
+        openCard(listOf("Eva", "Adam").joinToString("") { "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:$it\r\nTEL:0900123456\r\nEND:VCARD\r\n" })
+        val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
+        assertEquals(emptyList<String>(), contactsProvider.writes)
+        dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
+        settle()
+        assertEquals(contactsProvider.writes.toString(), 6, contactsProvider.writes.size)
+    }
+
     @Test
     fun newContactIsSaved() {
         val intent = Intent(app, EditContactActivity::class.java).putExtra(EditContactActivity.EXTRA_NUMBER, "0900123456")

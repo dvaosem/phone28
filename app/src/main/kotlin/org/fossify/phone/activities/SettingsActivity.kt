@@ -23,6 +23,7 @@ import org.fossify.phone.extensions.shareApp
 import org.fossify.phone.helpers.Updater
 import org.fossify.phone.models.Events
 import org.greenrobot.eventbus.EventBus
+import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -576,7 +577,11 @@ class SettingsActivity : SimpleActivity() {
         toast(if (isRestored) R.string.backup_restored else R.string.backup_invalid)
         if (withContacts && content.contacts != null && content.contactCount > 0) {
             val uri = FileProvider.getUriForFile(this, "$packageName.provider", content.contacts)
-            launchActivityIntent(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "text/x-vcard").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+            val view = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "text/x-vcard").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            // the app of the phone knows every field of a card, Phone28 only the usual ones
+            launchActivityIntent(
+                Intent.createChooser(view, null).putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(this, VcardActivity::class.java)))
+            )
         }
         if (content.settings != null) recreate()
     }

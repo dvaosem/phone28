@@ -16,6 +16,8 @@ import org.fossify.commons.extensions.getStringValueOrNull
 import org.fossify.commons.helpers.ContactsHelper
 import org.fossify.commons.helpers.SMT_PRIVATE
 import org.fossify.commons.models.contacts.ContactSource
+import org.fossify.phone.R
+import org.fossify.phone.extensions.config
 import java.io.ByteArrayOutputStream
 
 class StoredContact(
@@ -101,6 +103,15 @@ class ContactStore(private val context: Context) {
     /** Accounts that a new contact can be saved to. */
     fun getAccounts(): List<ContactSource> = ContactsHelper(context).getDeviceContactSources().filter { source ->
         source.type != SMT_PRIVATE && !source.type.contains(".sim") && foreignAccounts.none { source.type.contains(it, true) }
+    }
+
+    /** The account that was used the last time, else Google. */
+    fun pickAccount(accounts: List<ContactSource>) = accounts.firstOrNull { it.name == context.config.lastUsedContactSource && it.name.isNotEmpty() }
+        ?: accounts.firstOrNull { it.type == "com.google" } ?: accounts.firstOrNull()
+
+    fun labelOf(source: ContactSource?): String = when {
+        source == null || source.name.isEmpty() || source.type.startsWith("vnd.sec.contact.phone") -> context.getString(R.string.phone_memory)
+        else -> source.publicName
     }
 
     /** Saves the changes, returns the id of the raw contact. Throws when the phone refuses them. */

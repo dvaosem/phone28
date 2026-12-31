@@ -141,6 +141,12 @@
         <item quantity="one">%d call deleted</item>
         <item quantity="other">%d calls deleted</item>
     </plurals>
+    <string name="card_open">Contact card</string>
+    <string name="card_unreadable">The file has no readable contact</string>
+    <string name="cards_question">The file has %1$d contacts. Save them to %2$s?</string>
+    <string name="cards_save">Save</string>
+    <string name="cards_saving">Saving…</string>
+    <string name="cards_saved">Saved %1$d of %2$d contacts</string>
     <string name="sync_contacts">Synchronise contacts</string>
     <string name="sync_contacts_started">Synchronising with your accounts. New contacts appear by themselves.</string>
     <string name="sync_contacts_failed">The phone did not start the synchronisation</string>

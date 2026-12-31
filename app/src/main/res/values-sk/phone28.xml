@@ -145,6 +145,12 @@
         <item quantity="many">Vymazaných %d hovoru</item>
         <item quantity="other">Vymazaných %d hovorov</item>
     </plurals>
+    <string name="card_open">Vizitka</string>
+    <string name="card_unreadable">V súbore nie je čitateľný kontakt</string>
+    <string name="cards_question">Počet kontaktov v súbore: %1$d. Uložiť ich do %2$s?</string>
+    <string name="cards_save">Uložiť</string>
+    <string name="cards_saving">Ukladám…</string>
+    <string name="cards_saved">Uložené kontakty: %1$d z %2$d</string>
     <string name="sync_contacts">Synchronizovať kontakty</string>
     <string name="sync_contacts_started">Synchronizujem s tvojimi účtami. Nové kontakty sa ukážu samé.</string>
     <string name="sync_contacts_failed">Telefón synchronizáciu nespustil</string>

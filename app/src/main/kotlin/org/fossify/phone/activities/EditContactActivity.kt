@@ -1,6 +1,7 @@
 package org.fossify.phone.activities
 
 import android.app.DatePickerDialog
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -57,6 +58,8 @@ class EditContactActivity : SimpleActivity() {
 
     private var rawId: Long? = null
     private var before = listOf<ContactRow>()
+    /** What the inputs start with: the stored contact or a card from a file, of which nothing is stored yet. */
+    private var shown = listOf<ContactRow>()
     private var isReady = false
     private var isSaving = false
 
@@ -117,12 +120,19 @@ class EditContactActivity : SimpleActivity() {
             rawId = stored?.editableRawId
             name = stored?.name.orEmpty()
             photoUri = stored?.photoUri.orEmpty()
-            account = accounts.firstOrNull { it.name == config.lastUsedContactSource && it.name.isNotEmpty() }
-                ?: accounts.firstOrNull { it.type == "com.google" } ?: accounts.firstOrNull()
+            account = store.pickAccount(accounts)
+            shown = if (rawId == null) getCard() else before
+            if (rawId == null) newPhoto = intent.getStringExtra(EXTRA_PHOTO)?.let(Uri::parse)
             showPhoto()
             showFields()
             isReady = true
         }
+    }
+
+    @Suppress("UNCHECKED_CAST", "DEPRECATION")
+    private fun getCard() = (intent.getSerializableExtra(EXTRA_CARD) as? List<HashMap<String, String>>).orEmpty().mapNotNull { values ->
+        val mimeType = values[KEY_MIME_TYPE]?.takeIf { it in ContactRow.columns } ?: return@mapNotNull null
+        ContactRow(null, mimeType, values - KEY_MIME_TYPE)
     }
 
     override fun onBackPressedCompat(): Boolean {
@@ -131,7 +141,7 @@ class EditContactActivity : SimpleActivity() {
     }
 
     private fun showFields() {
-        val phones = before.filter { it.mimeType == ContactRow.PHONE }.toMutableList()
+        val phones = shown.filter { it.mimeType == ContactRow.PHONE }.toMutableList()
         intent.getStringExtra(EXTRA_NUMBER)?.takeIf { it.isNotEmpty() }?.let { phones += newRow(ContactRow.PHONE, Phone.NUMBER to it, Phone.TYPE to "${Phone.TYPE_MOBILE}") }
         if (phones.isEmpty()) phones += newRow(ContactRow.PHONE, Phone.TYPE to "${Phone.TYPE_MOBILE}")
 
@@ -148,12 +158,12 @@ class EditContactActivity : SimpleActivity() {
         phones.forEachIndexed { index, row -> addPhone(row, isFirst = index == 0) }
         addAdder(R.string.add_phone) { position -> addPhone(newRow(ContactRow.PHONE, Phone.TYPE to "${Phone.TYPE_MOBILE}"), isFirst = false, position).fieldInput.focus() }
 
-        before.filter { it.mimeType == ContactRow.EMAIL }.forEachIndexed { index, row -> addEmail(row, isFirst = index == 0) }
+        shown.filter { it.mimeType == ContactRow.EMAIL }.forEachIndexed { index, row -> addEmail(row, isFirst = index == 0) }
         addAdder(R.string.add_email) { position -> addEmail(newRow(ContactRow.EMAIL, Email.TYPE to "${Email.TYPE_HOME}"), isFirst = false, position).fieldInput.focus() }
 
         addBirthday()
 
-        val addresses = before.filter { it.mimeType == ContactRow.ADDRESS }.ifEmpty { listOf(newRow(ContactRow.ADDRESS, StructuredPostal.TYPE to "${StructuredPostal.TYPE_HOME}")) }
+        val addresses = shown.filter { it.mimeType == ContactRow.ADDRESS }.ifEmpty { listOf(newRow(ContactRow.ADDRESS, StructuredPostal.TYPE to "${StructuredPostal.TYPE_HOME}")) }
         addresses.forEachIndexed { index, row ->
             val field = addField(if (index == 0) R.drawable.ic_line_pin else 0, R.string.field_address, row[StructuredPostal.FORMATTED_ADDRESS], MULTILINE_INPUT)
             collectors += { row.with(StructuredPostal.FORMATTED_ADDRESS to field.text()) }
@@ -164,15 +174,15 @@ class EditContactActivity : SimpleActivity() {
         collectors += { noteRow.with(Note.NOTE to note.text()) }
 
         // rows that have no input of their own must come out untouched
-        val shown = setOf(nameRow, companyRow, noteRow) + phones + addresses + before.filter { it.mimeType == ContactRow.EMAIL }
-        before.filter { row -> row !in shown && !(row.mimeType == ContactRow.EVENT && row == birthdayRow) }.forEach { row -> collectors += { row } }
+        val withInput = setOf(nameRow, companyRow, noteRow) + phones + addresses + shown.filter { it.mimeType == ContactRow.EMAIL }
+        shown.filter { row -> row !in withInput && !(row.mimeType == ContactRow.EVENT && row == birthdayRow) }.forEach { row -> collectors += { row } }
         if (rawId == null) addAccountField()
     }
 
     private fun newRow(mimeType: String, vararg values: Pair<String, String>) =
         ContactRow(null, mimeType, ContactRow.columns.getValue(mimeType).associateWith { "" } + values)
 
-    private fun single(mimeType: String) = before.firstOrNull { it.mimeType == mimeType } ?: newRow(mimeType)
+    private fun single(mimeType: String) = shown.firstOrNull { it.mimeType == mimeType } ?: newRow(mimeType)
 
     private fun ContactRow.with(vararg values: Pair<String, String>) = copy(values = this.values + values)
 
@@ -257,7 +267,7 @@ class EditContactActivity : SimpleActivity() {
     }
 
     private val birthdayRow by lazy {
-        before.firstOrNull { it.mimeType == ContactRow.EVENT && it[Event.TYPE] == Event.TYPE_BIRTHDAY.toString() }
+        shown.firstOrNull { it.mimeType == ContactRow.EVENT && it[Event.TYPE] == Event.TYPE_BIRTHDAY.toString() }
             ?: newRow(ContactRow.EVENT, Event.TYPE to "${Event.TYPE_BIRTHDAY}")
     }
 
@@ -298,10 +308,7 @@ class EditContactActivity : SimpleActivity() {
         }
     }
 
-    private fun labelOf(source: ContactSource?) = when {
-        source == null || source.name.isEmpty() || source.type.startsWith("vnd.sec.contact.phone") -> getString(R.string.phone_memory)
-        else -> source.publicName
-    }
+    private fun labelOf(source: ContactSource?) = store.labelOf(source)
 
     private fun showPhoto() {
         val shown = newPhoto?.toString() ?: if (isPhotoRemoved) "" else photoUri
@@ -380,9 +387,17 @@ class EditContactActivity : SimpleActivity() {
     companion object {
         const val EXTRA_CONTACT_ID = "contact_id"
         const val EXTRA_NUMBER = "number"
+        private const val EXTRA_CARD = "card"
+        private const val EXTRA_PHOTO = "photo"
+        private const val KEY_MIME_TYPE = "mimetype"
         private const val NAME_INPUT = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PERSON_NAME or InputType.TYPE_TEXT_FLAG_CAP_WORDS
         private const val SENTENCE_INPUT = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
         private const val MULTILINE_INPUT = SENTENCE_INPUT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
         private val PHONE_TYPES = listOf(Phone.TYPE_MOBILE, Phone.TYPE_HOME, Phone.TYPE_WORK, Phone.TYPE_MAIN, Phone.TYPE_OTHER)
+
+        /** A new contact filled in from a card, the user looks it over and saves it. */
+        fun getIntent(context: Context, rows: List<ContactRow>, photo: Uri?): Intent = Intent(context, EditContactActivity::class.java)
+            .putExtra(EXTRA_CARD, ArrayList(rows.map { HashMap(it.values + (KEY_MIME_TYPE to it.mimeType)) }))
+            .putExtra(EXTRA_PHOTO, photo?.toString())
     }
 }
