@@ -145,6 +145,9 @@
         <item quantity="many">Vymazaných %d hovoru</item>
         <item quantity="other">Vymazaných %d hovorov</item>
     </plurals>
+    <string name="sync_contacts">Synchronizovať kontakty</string>
+    <string name="sync_contacts_started">Synchronizujem s tvojimi účtami. Nové kontakty sa ukážu samé.</string>
+    <string name="sync_contacts_failed">Telefón synchronizáciu nespustil</string>
     <string name="cleanup">Upratať kontakty</string>
     <string name="cleanup_note">Samo sa nezmení nič, vždy najprv uvidíš návrh. Zmeny sa prenesú aj do účtu, kde je kontakt uložený, napríklad Google.</string>
     <string name="cleanup_numbers">Formát čísel</string>

@@ -141,6 +141,9 @@
         <item quantity="one">%d call deleted</item>
         <item quantity="other">%d calls deleted</item>
     </plurals>
+    <string name="sync_contacts">Synchronise contacts</string>
+    <string name="sync_contacts_started">Synchronising with your accounts. New contacts appear by themselves.</string>
+    <string name="sync_contacts_failed">The phone did not start the synchronisation</string>
     <string name="cleanup">Tidy up contacts</string>
     <string name="cleanup_note">Nothing changes by itself, you always see the proposal first. Changes sync to the account where the contact is saved, for example Google.</string>
     <string name="cleanup_numbers">Number format</string>

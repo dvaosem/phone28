@@ -30,6 +30,10 @@
         android:title="@string/column_count"
         app:showAsAction="never" />
     <item
+        android:id="@+id/sync_contacts"
+        android:title="@string/sync_contacts"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/cleanup"
         android:title="@string/cleanup"
         app:showAsAction="never" />

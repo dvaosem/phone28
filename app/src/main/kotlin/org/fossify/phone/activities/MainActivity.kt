@@ -2,11 +2,13 @@ package org.fossify.phone.activities
 
 import org.fossify.phone.helpers.LoadedContacts
 import android.provider.CallLog
+import android.provider.ContactsContract
 import android.os.Looper
 import android.os.SystemClock
 import android.view.ViewTreeObserver
 import android.database.ContentObserver
 import org.fossify.phone.helpers.CallLogUndo
+import org.fossify.phone.helpers.ContactsSync
 import android.content.ContentValues
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -72,6 +74,15 @@ class MainActivity : SimpleActivity() {
         override fun onChange(selfChange: Boolean) {
             callLogHandler.removeCallbacksAndMessages(null)
             callLogHandler.postDelayed({ getRecentsFragment()?.refreshItems() }, CALL_LOG_DELAY_MS)
+        }
+    }
+    private val contactsHandler = Handler(Looper.getMainLooper())
+    private val contactsObserver = object : ContentObserver(contactsHandler) {
+        // a synchronisation reports every contact, the list is loaded once they stop coming
+        override fun onChange(selfChange: Boolean) {
+            LoadedContacts.invalidate()
+            contactsHandler.removeCallbacksAndMessages(null)
+            contactsHandler.postDelayed({ contactsChanged() }, CONTACTS_DELAY_MS)
         }
     }
     private var pendingDialNumber: String? = null
@@ -221,12 +232,17 @@ class MainActivity : SimpleActivity() {
         if (hasPermission(PERMISSION_READ_CALL_LOG)) {
             runCatching { contentResolver.registerContentObserver(CallLog.Calls.CONTENT_URI, true, callLogObserver) }
         }
+        if (hasPermission(PERMISSION_READ_CONTACTS)) {
+            runCatching { contentResolver.registerContentObserver(ContactsContract.AUTHORITY_URI, true, contactsObserver) }
+        }
     }
 
     override fun onStop() {
         super.onStop()
         contentResolver.unregisterContentObserver(callLogObserver)
         callLogHandler.removeCallbacksAndMessages(null)
+        contentResolver.unregisterContentObserver(contactsObserver)
+        contactsHandler.removeCallbacksAndMessages(null)
     }
 
     override fun onPause() {
@@ -289,6 +305,7 @@ class MainActivity : SimpleActivity() {
             findItem(R.id.sort).isVisible = currentFragment != getRecentsFragment()
             findItem(R.id.filter).isVisible = currentFragment != getRecentsFragment()
             findItem(R.id.cleanup).isVisible = currentFragment == getContactsFragment()
+            findItem(R.id.sync_contacts).isVisible = currentFragment == getContactsFragment()
             findItem(R.id.create_new_contact).isVisible = currentFragment == getContactsFragment()
             findItem(R.id.change_view_type).isVisible = currentFragment == getFavoritesFragment()
             findItem(R.id.column_count).isVisible = currentFragment == getFavoritesFragment() && config.viewType == VIEW_TYPE_GRID
@@ -301,6 +318,7 @@ class MainActivity : SimpleActivity() {
             R.id.sort -> showSortingDialog(showCustomSorting = getCurrentFragment() is FavoritesFragment)
             R.id.filter -> showFilterDialog()
             R.id.cleanup -> startActivity(Intent(this, CleanupActivity::class.java))
+            R.id.sync_contacts -> syncContacts()
             R.id.settings -> launchSettings()
             R.id.change_view_type -> changeViewType()
             R.id.column_count -> changeColumnCount()
@@ -562,6 +580,24 @@ class MainActivity : SimpleActivity() {
         }
     }
 
+    private fun syncContacts() {
+        val isStarted = ContactsSync.request()
+        toast(if (isStarted) R.string.sync_contacts_started else R.string.sync_contacts_failed, Toast.LENGTH_LONG)
+    }
+
+    /** Somebody else changed the contacts, what is being searched for stays. */
+    private fun contactsChanged() {
+        if (isDestroyed || isFinishing || binding.viewPager.adapter == null) return
+        cacheContacts()
+        listOf(getContactsFragment(), getFavoritesFragment()).forEach { fragment ->
+            fragment?.refreshItems {
+                if (binding.mainMenu.isSearchOpen && fragment === getCurrentFragment()) {
+                    fragment.onSearchQueryChanged(binding.mainMenu.getCurrentQuery())
+                }
+            }
+        }
+    }
+
     fun refreshFragments() {
         // the tab that is seen first goes first
         getRecentsFragment()?.refreshItems()
@@ -673,6 +709,7 @@ class MainActivity : SimpleActivity() {
         const val EXTRA_CHECK_UPDATE = "check_update"
         private const val UNDO_MS = 8000
         private const val CALL_LOG_DELAY_MS = 500L
+        private const val CONTACTS_DELAY_MS = 1000L
         private const val FIRST_PICTURE_MS = 400L
         private const val ENTER_ANIMATION_MS = 700L
     }

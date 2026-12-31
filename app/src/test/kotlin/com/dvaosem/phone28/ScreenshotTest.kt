@@ -40,6 +40,7 @@ import org.fossify.phone.helpers.ContactRow
 import org.fossify.phone.models.AppFont
 import org.fossify.phone.models.Skin
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -133,6 +134,9 @@ class ScreenshotTest {
     /** One stored contact, remembers what gets written. */
     class FakeContacts : ContentProvider() {
         val writes = ArrayList<String>()
+
+        @Volatile
+        var hasNewcomer = false
         private val rows = listOf(
             listOf(11, ContactRow.NAME, "Ján Kubíček", "Ján", "Kubíček"),
             listOf(12, ContactRow.PHONE, "+421905202020", "2", ""),
@@ -163,6 +167,10 @@ class ScreenshotTest {
                     add("_id" to 24, "contact_id" to 73, "display_name" to "Eva", "data1" to "0900575757", "account_type" to "com.whatsapp")
                 }
 
+                path == "/data" && args?.contentEquals(arrayOf(ContactRow.NAME)) == true && "raw_contact_id" in projection!! && hasNewcomer ->
+                    add("raw_contact_id" to 90, "contact_id" to 90, "data2" to "Nová", "data3" to "Známa", "account_name" to "a", "account_type" to "com.google")
+
+                path == "/data/phones" && "raw_contact_id" in projection!! && hasNewcomer -> add("raw_contact_id" to 90, "data1" to "0900 919191", "data2" to 2)
                 path == "/data" && selection == "mimetype = ?" && args!![0] == ContactRow.NAME -> {
                     add("_id" to 31, "contact_id" to 71, "display_name" to "peter jaseň", "data2" to "peter", "data3" to "jaseň")
                     add("_id" to 32, "contact_id" to 74, "display_name" to "ZUZANA MALÁ", "data2" to "ZUZANA", "data3" to "MALÁ")
@@ -906,6 +914,28 @@ class ScreenshotTest {
         look()
         assertEquals(looks.joinToString("\n"), 1, looks.size)
         assertTrue(activity.areContactsLoaded)
+    }
+
+    @Test
+    fun newContactAppearsWhileTheAppIsOpen() {
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        settle()
+        activity.findViewById<com.google.android.material.tabs.TabLayout>(R.id.main_tabs_holder).getTabAt(2)!!.select()
+        settle()
+        fun isShown() = views(activity.findViewById(R.id.contacts_fragment)).filterIsInstance<android.widget.TextView>().any { it.text.toString() == "Nová Známa" }
+        assertFalse(isShown())
+
+        val menu = activity.findViewById<org.fossify.commons.views.MySearchMenu>(R.id.main_menu).requireToolbar().menu
+        assertTrue(menu.findItem(R.id.sync_contacts).isVisible)
+        assertTrue(menu.performIdentifierAction(R.id.sync_contacts, 0))
+        assertEquals(activity.getString(R.string.sync_contacts_started), org.robolectric.shadows.ShadowToast.getTextOfLatestToast())
+        assertEquals(1, ShadowContentResolver.getStatus(null, "com.android.contacts").syncRequests)
+
+        contactsProvider.hasNewcomer = true
+        app.contentResolver.notifyChange(android.provider.ContactsContract.AUTHORITY_URI, null)
+        repeat(3) { settle() }
+        shoot(activity, "41_new_contact")
+        assertTrue(isShown())
     }
 
     @Test
