@@ -1,0 +1,5 @@
+<resources>
+    <string name="package_name">com.dvaosem.phone28</string>
+    <string name="app_name">Phone28</string>
+    <string name="app_launcher_name">Phone28</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fonts_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sheet_background">
+
+    <LinearLayout
+        android:id="@+id/fonts_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="22dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:id="@+id/fonts_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="?attr/phoneFontLight"
+            android:paddingHorizontal="22dp"
+            android:text="@string/app_font"
+            android:textSize="24sp" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

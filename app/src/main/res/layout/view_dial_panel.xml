@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dial_panel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:layoutDirection="ltr"
+    android:orientation="vertical"
+    tools:ignore="HardcodedText">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/row_divider" />
+
+    <LinearLayout
+        android:id="@+id/dial_input_row"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/dial_input"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@null"
+            android:fontFamily="?attr/phoneFontLight"
+            android:gravity="center_vertical"
+            android:contentDescription="@string/dial_number_hint"
+            android:importantForAutofill="no"
+            android:inputType="phone"
+            android:maxLines="1"
+            android:paddingStart="20dp"
+            android:paddingEnd="8dp"
+            android:textSize="24dp" />
+
+        <ImageView
+            android:id="@+id/dial_backspace"
+            android:layout_width="64dp"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/delete"
+            android:padding="10dp"
+            android:src="@drawable/ic_line_backspace" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/dial_size_row"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/dial_size_small"
+            android:layout_width="24dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="?attr/phoneFontLight"
+            android:gravity="center"
+            android:text="5"
+            android:textSize="16dp" />
+
+        <SeekBar
+            android:id="@+id/dial_size"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/keypad_size" />
+
+        <TextView
+            android:id="@+id/dial_size_big"
+            android:layout_width="28dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="?attr/phoneFontLight"
+            android:gravity="center"
+            android:text="5"
+            android:textSize="30dp" />
+
+        <ImageView
+            android:id="@+id/dial_grid"
+            android:layout_width="52dp"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/key_grid"
+            android:padding="11dp"
+            android:src="@drawable/ic_line_grid" />
+
+        <ImageView
+            android:id="@+id/dial_size_done"
+            android:layout_width="64dp"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/ok"
+            android:padding="10dp"
+            android:src="@drawable/ic_line_check" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/dial_keys"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/key_height"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/key_1"
+                style="@style/DialKey"
+                android:contentDescription="@string/one">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="1" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/key_2"
+                style="@style/DialKey"
+                android:contentDescription="@string/two">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="2" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="ABC" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/key_3"
+                style="@style/DialKey"
+                android:contentDescription="@string/three">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="3" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="DEF" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/key_height"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/key_4"
+                style="@style/DialKey"
+                android:contentDescription="@string/four">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="4" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="GHI" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/key_5"
+                style="@style/DialKey"
+                android:contentDescription="@string/five">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="5" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="JKL" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/key_6"
+                style="@style/DialKey"
+                android:contentDescription="@string/six">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="6" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="MNO" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/key_height"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/key_7"
+                style="@style/DialKey"
+                android:contentDescription="@string/seven">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="7" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="PQRS" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/key_8"
+                style="@style/DialKey"
+                android:contentDescription="@string/eight">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="8" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="TUV" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/key_9"
+                style="@style/DialKey"
+                android:contentDescription="@string/nine">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="9" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="WXYZ" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/key_height"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/key_asterisk"
+                style="@style/DialKey"
+                android:contentDescription="@string/asterisk">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="*" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/key_0"
+                style="@style/DialKey"
+                android:contentDescription="@string/zero">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="0" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="+" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/key_hashtag"
+                style="@style/DialKey"
+                android:contentDescription="@string/hashtag">
+
+                <TextView
+                    style="@style/DialKeyDigit"
+                    android:text="#" />
+
+                <TextView
+                    style="@style/DialKeyLetters"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/dial_actions"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/dial_add_contact"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/add_number_to_contact"
+            android:padding="16dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_line_person_add" />
+
+        <FrameLayout
+            android:id="@+id/dial_call"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/call_number">
+
+            <ImageView
+                android:id="@+id/dial_call_icon"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_line_phone" />
+        </FrameLayout>
+
+        <ImageView
+            android:id="@+id/dial_menu"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/settings"
+            android:padding="16dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_line_settings" />
+    </LinearLayout>
+</LinearLayout>

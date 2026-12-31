@@ -1,0 +1,66 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, dev]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      # the Android runtime for tests is big and Maven likes to refuse it
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: robolectric-35
+      - name: Tests
+        run: |
+          mkdir -p shots
+          SHOT_DIR="$PWD/shots" ./gradlew :app:testDebugUnitTest
+      - name: Screens
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: |
+            shots
+            app/build/reports/tests
+      - name: APK
+        run: |
+          ./gradlew :app:assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk phone28.apk
+      # The first builds had a public key. The lineage lets them update to the private one, but not the other way round.
+      - name: Sign
+        if: github.ref == 'refs/heads/main'
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then echo "::error::The secret SIGNING_KEY is missing"; exit 1; fi
+          umask 077
+          export KEY_PASS="${SIGNING_KEY%%:*}"
+          printf %s "${SIGNING_KEY#*:}" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/release.jks"
+          tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$tools/apksigner" sign --lineage app/signing.lineage --rotation-min-sdk-version 28 \
+            --ks app/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android \
+            --next-signer --ks "$RUNNER_TEMP/release.jks" --ks-key-alias phone28 --ks-pass env:KEY_PASS --key-pass env:KEY_PASS \
+            phone28.apk
+          rm -f "$RUNNER_TEMP/release.jks"
+          "$tools/apksigner" verify --min-sdk-version 29 --print-certs phone28.apk | tee certs.txt
+          grep -q 6a9529c4d4c3a350520ebec9028f79a64276c0939b836ab06caaa6134ff24853 certs.txt
+      - name: Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "build-${GITHUB_RUN_NUMBER}" phone28.apk --target "$GITHUB_SHA" --title "Phone28 build ${GITHUB_RUN_NUMBER}" --notes "$(git log -1 --pretty=%B)"

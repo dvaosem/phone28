@@ -1,0 +1,4 @@
+<resources>
+    <!-- lists whose rows react to horizontal swipes, the pager must not take those -->
+    <item name="has_swipe_actions" type="id" />
+</resources>

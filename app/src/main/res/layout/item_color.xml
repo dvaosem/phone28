@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="52dp"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="24dp">
+
+    <TextView
+        android:id="@+id/color_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:fontFamily="?attr/phoneFontRegular"
+        android:textSize="16sp" />
+
+    <View
+        android:id="@+id/color_dot"
+        android:layout_width="30dp"
+        android:layout_height="30dp" />
+</LinearLayout>

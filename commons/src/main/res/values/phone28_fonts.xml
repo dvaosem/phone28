@@ -1,0 +1,7 @@
+<resources>
+    <!-- the roles that a typeface plays in the app, filled in by PhoneFont styles -->
+    <attr name="phoneFontThin" format="reference|string" />
+    <attr name="phoneFontLight" format="reference|string" />
+    <attr name="phoneFontRegular" format="reference|string" />
+    <attr name="phoneFontCondensed" format="reference|string" />
+</resources>

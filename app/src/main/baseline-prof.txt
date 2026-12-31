@@ -1,0 +1,10 @@
+# our own code and what the first screen needs is compiled at installation instead of at the first starts
+Lorg/fossify/**;
+HSPLorg/fossify/**;->**(**)**
+Lorg/greenrobot/eventbus/**;
+HSPLorg/greenrobot/eventbus/**;->**(**)**
+Lcom/reddit/indicatorfastscroll/**;
+HSPLcom/reddit/indicatorfastscroll/**;->**(**)**
+HSPLcom/bumptech/glide/**;->**(**)**
+HSPLkotlin/collections/**;->**(**)**
+HSPLkotlin/text/**;->**(**)**

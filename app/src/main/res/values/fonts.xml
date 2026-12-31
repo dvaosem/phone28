@@ -1,0 +1,71 @@
+<resources>
+    <style name="PhoneFont" />
+
+    <style name="PhoneFont.Roboto">
+        <item name="phoneFontThin">@font/phone_thin</item>
+        <item name="phoneFontLight">@font/phone_light</item>
+        <item name="phoneFontRegular">@font/phone_regular</item>
+        <item name="phoneFontCondensed">@font/phone_condensed</item>
+    </style>
+
+    <style name="PhoneFont.System">
+        <item name="phoneFontThin">sans-serif-light</item>
+        <item name="phoneFontLight">sans-serif-light</item>
+        <item name="phoneFontRegular">sans-serif</item>
+        <item name="phoneFontCondensed">sans-serif-condensed</item>
+    </style>
+
+    <style name="PhoneFont.Barlow">
+        <item name="phoneFontThin">@font/barlow_thin</item>
+        <item name="phoneFontLight">@font/barlow_light</item>
+        <item name="phoneFontRegular">@font/barlow_regular</item>
+        <item name="phoneFontCondensed">@font/barlow_condensed</item>
+        <item name="android:fontFamily">@font/barlow_regular</item>
+        <item name="fontFamily">@font/barlow_regular</item>
+    </style>
+
+    <style name="PhoneFont.Fira">
+        <item name="phoneFontThin">@font/fira_thin</item>
+        <item name="phoneFontLight">@font/fira_light</item>
+        <item name="phoneFontRegular">@font/fira_regular</item>
+        <item name="phoneFontCondensed">@font/fira_condensed</item>
+        <item name="android:fontFamily">@font/fira_regular</item>
+        <item name="fontFamily">@font/fira_regular</item>
+    </style>
+
+    <style name="PhoneFont.Plex">
+        <item name="phoneFontThin">@font/plex_thin</item>
+        <item name="phoneFontLight">@font/plex_light</item>
+        <item name="phoneFontRegular">@font/plex_regular</item>
+        <item name="phoneFontCondensed">@font/plex_condensed</item>
+        <item name="android:fontFamily">@font/plex_regular</item>
+        <item name="fontFamily">@font/plex_regular</item>
+    </style>
+
+    <style name="PhoneFont.Sofia">
+        <item name="phoneFontThin">@font/sofia_thin</item>
+        <item name="phoneFontLight">@font/sofia_light</item>
+        <item name="phoneFontRegular">@font/sofia_regular</item>
+        <item name="phoneFontCondensed">@font/sofia_condensed</item>
+        <item name="android:fontFamily">@font/sofia_regular</item>
+        <item name="fontFamily">@font/sofia_regular</item>
+    </style>
+
+    <style name="PhoneFont.Nunito">
+        <item name="phoneFontThin">@font/nunito_thin</item>
+        <item name="phoneFontLight">@font/nunito_light</item>
+        <item name="phoneFontRegular">@font/nunito_regular</item>
+        <item name="phoneFontCondensed">@font/nunito_regular</item>
+        <item name="android:fontFamily">@font/nunito_regular</item>
+        <item name="fontFamily">@font/nunito_regular</item>
+    </style>
+
+    <style name="PhoneFont.Lora">
+        <item name="phoneFontThin">@font/lora_regular</item>
+        <item name="phoneFontLight">@font/lora_regular</item>
+        <item name="phoneFontRegular">@font/lora_regular</item>
+        <item name="phoneFontCondensed">@font/lora_regular</item>
+        <item name="android:fontFamily">@font/lora_regular</item>
+        <item name="fontFamily">@font/lora_regular</item>
+    </style>
+</resources>

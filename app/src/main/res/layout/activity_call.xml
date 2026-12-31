@@ -1,0 +1,710 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/call_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/call_photo"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        app:layout_constraintHeight_percent="0.6"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/call_photo_shade"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/call_photo"
+        app:layout_constraintTop_toTopOf="@id/call_photo" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/call_holder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/on_hold_status_holder"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/cardview_shadow_start_color"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/normal_margin"
+            android:contentDescription="@null"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_line_phone" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/on_hold_caller_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/normal_margin"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/call_status_text_size"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/on_hold_label"
+            app:layout_constraintStart_toEndOf="@+id/imageView"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textDirection="firstStrongLtr"
+            tools:text="0912 345 678" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/on_hold_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/normal_margin"
+            android:text="@string/call_on_hold"
+            android:textSize="@dimen/call_status_text_size"
+            app:layout_constraintBottom_toBottomOf="@+id/imageView"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/imageView" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <LinearLayout
+        android:id="@+id/caller_box"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        app:layout_constraintBottom_toTopOf="@id/guideline"
+        app:layout_constraintTop_toBottomOf="@id/on_hold_status_holder"
+        app:layout_constraintVertical_bias="0.55">
+
+        <ImageView
+            android:id="@+id/caller_avatar"
+            android:layout_width="124dp"
+            android:layout_height="124dp"
+            android:layout_marginBottom="16dp"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/caller_name_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="?attr/phoneFontLight"
+            android:gravity="center_horizontal"
+            android:maxLines="2"
+            android:textDirection="firstStrongLtr"
+            android:textSize="@dimen/caller_name_text_size"
+            tools:text="Caller name" />
+
+        <TextView
+            android:id="@+id/caller_number"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="?attr/phoneFontRegular"
+            android:gravity="center_horizontal"
+            android:textDirection="firstStrongLtr"
+            android:textSize="18sp"
+            tools:text="0900 123 456" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/call_sim"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/call_track"
+                android:fontFamily="?attr/phoneFontCondensed"
+                android:maxLines="1"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="3dp"
+                android:textSize="15sp"
+                android:visibility="gone"
+                tools:text="SIM 1" />
+
+            <TextView
+                android:id="@+id/call_status_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="?attr/phoneFontRegular"
+                android:textSize="18sp"
+                tools:text="1:20" />
+
+            <TextView
+                android:id="@+id/hold_status_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="?attr/phoneFontRegular"
+                android:text="@string/call_on_hold"
+                android:textSize="18sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/call_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:ellipsize="end"
+            android:fontFamily="?attr/phoneFontRegular"
+            android:gravity="center_horizontal"
+            android:maxLines="4"
+            android:textSize="16sp"
+            android:visibility="gone"
+            tools:text="Dnes má narodeniny" />
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.53" />
+
+    <LinearLayout
+        android:id="@+id/ongoing_call_holder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="26dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/call_end"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:id="@+id/cell_mic"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/call_toggle_microphone"
+                    android:layout_width="@dimen/call_control_button_size"
+                    android:layout_height="@dimen/call_control_button_size"
+                    android:background="@drawable/circle_background"
+                    android:contentDescription="@string/turn_microphone_off"
+                    android:padding="19dp"
+                    android:src="@drawable/ic_line_mic_off" />
+
+                <TextView
+                    android:id="@+id/label_mic"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="?attr/phoneFontCondensed"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@string/call_btn_mute"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cell_dialpad"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/call_dialpad"
+                    android:layout_width="@dimen/call_control_button_size"
+                    android:layout_height="@dimen/call_control_button_size"
+                    android:background="@drawable/circle_background"
+                    android:contentDescription="@string/show_dialpad"
+                    android:padding="19dp"
+                    android:src="@drawable/ic_line_dialpad" />
+
+                <TextView
+                    android:id="@+id/label_dialpad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="?attr/phoneFontCondensed"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@string/call_btn_keypad"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cell_speaker"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/call_toggle_speaker"
+                    android:layout_width="@dimen/call_control_button_size"
+                    android:layout_height="@dimen/call_control_button_size"
+                    android:background="@drawable/circle_background"
+                    android:contentDescription="@string/turn_speaker_on"
+                    android:padding="19dp"
+                    android:src="@drawable/ic_line_speaker" />
+
+                <TextView
+                    android:id="@+id/label_speaker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="?attr/phoneFontCondensed"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@string/call_btn_speaker"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:id="@+id/cell_hold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/call_toggle_hold"
+                    android:layout_width="@dimen/call_control_button_size"
+                    android:layout_height="@dimen/call_control_button_size"
+                    android:background="@drawable/circle_background"
+                    android:contentDescription="@string/hold_call"
+                    android:padding="19dp"
+                    android:src="@drawable/ic_line_pause" />
+
+                <TextView
+                    android:id="@+id/label_hold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="?attr/phoneFontCondensed"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@string/call_btn_hold"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cell_swap"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/call_swap"
+                    android:layout_width="@dimen/call_control_button_size"
+                    android:layout_height="@dimen/call_control_button_size"
+                    android:background="@drawable/circle_background"
+                    android:contentDescription="@string/call_swap"
+                    android:padding="19dp"
+                    android:src="@drawable/ic_line_swap" />
+
+                <TextView
+                    android:id="@+id/label_swap"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="?attr/phoneFontCondensed"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@string/call_btn_swap"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cell_add"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/call_add"
+                    android:layout_width="@dimen/call_control_button_size"
+                    android:layout_height="@dimen/call_control_button_size"
+                    android:background="@drawable/circle_background"
+                    android:contentDescription="@string/call_add"
+                    android:padding="19dp"
+                    android:src="@drawable/ic_line_call_add" />
+
+                <TextView
+                    android:id="@+id/label_add"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="?attr/phoneFontCondensed"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@string/call_btn_add"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cell_merge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/call_merge"
+                    android:layout_width="@dimen/call_control_button_size"
+                    android:layout_height="@dimen/call_control_button_size"
+                    android:background="@drawable/circle_background"
+                    android:contentDescription="@string/call_merge"
+                    android:padding="19dp"
+                    android:src="@drawable/ic_line_merge" />
+
+                <TextView
+                    android:id="@+id/label_merge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="?attr/phoneFontCondensed"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@string/call_btn_merge"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cell_note"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/call_note"
+                    android:layout_width="@dimen/call_control_button_size"
+                    android:layout_height="@dimen/call_control_button_size"
+                    android:background="@drawable/circle_background"
+                    android:contentDescription="@string/call_note"
+                    android:padding="19dp"
+                    android:src="@drawable/ic_line_note" />
+
+                <TextView
+                    android:id="@+id/label_note"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="?attr/phoneFontCondensed"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@string/field_note"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cell_manage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/call_manage"
+                    android:layout_width="@dimen/call_control_button_size"
+                    android:layout_height="@dimen/call_control_button_size"
+                    android:background="@drawable/circle_background"
+                    android:contentDescription="@string/conference_manage"
+                    android:padding="19dp"
+                    android:src="@drawable/ic_line_group" />
+
+                <TextView
+                    android:id="@+id/label_manage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="?attr/phoneFontCondensed"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@string/call_btn_people"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/incoming_call_holder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="52dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/call_reply"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/call_track"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/call_reply_icon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_line_sms" />
+
+            <TextView
+                android:id="@+id/call_reply_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="?attr/phoneFontRegular"
+                android:text="@string/decline_with_message"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/call_track"
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="74dp"
+            android:background="@drawable/call_track"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/call_decline"
+            android:layout_width="@dimen/incoming_call_button_size"
+            android:layout_height="@dimen/incoming_call_button_size"
+            android:layout_marginStart="8dp"
+            android:clickable="false"
+            android:contentDescription="@string/decline_call"
+            android:padding="6dp"
+            android:src="@drawable/ic_call_end"
+            app:layout_constraintBottom_toBottomOf="@id/call_track"
+            app:layout_constraintStart_toStartOf="@id/call_track"
+            app:layout_constraintTop_toTopOf="@id/call_track" />
+
+        <TextView
+            android:id="@+id/call_decline_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="?attr/phoneFontCondensed"
+            android:text="@string/decline"
+            android:textSize="15sp"
+            app:layout_constraintEnd_toEndOf="@id/call_decline"
+            app:layout_constraintStart_toStartOf="@id/call_decline"
+            app:layout_constraintTop_toBottomOf="@id/call_track" />
+
+        <ImageView
+            android:id="@+id/call_left_arrow"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:contentDescription="@null"
+            android:padding="@dimen/medium_margin"
+            android:src="@drawable/ic_line_chevron_left"
+            app:layout_constraintBottom_toBottomOf="@id/call_track"
+            app:layout_constraintEnd_toStartOf="@id/call_accept"
+            app:layout_constraintHorizontal_bias="0.18"
+            app:layout_constraintStart_toEndOf="@id/call_decline"
+            app:layout_constraintTop_toTopOf="@id/call_track" />
+
+        <ImageView
+            android:id="@+id/call_draggable_background"
+            android:layout_width="@dimen/incoming_call_button_size"
+            android:layout_height="@dimen/incoming_call_button_size"
+            android:contentDescription="@null"
+            android:padding="@dimen/medium_margin"
+            android:src="@drawable/pulsing_background"
+            android:alpha="0.2"
+            app:layout_constraintBottom_toBottomOf="@id/call_track"
+            app:layout_constraintEnd_toStartOf="@id/call_accept"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@id/call_decline"
+            app:layout_constraintTop_toTopOf="@id/call_track" />
+
+        <ImageView
+            android:id="@+id/call_accept"
+            android:layout_width="@dimen/incoming_call_button_size"
+            android:layout_height="@dimen/incoming_call_button_size"
+            android:layout_marginEnd="8dp"
+            android:clickable="false"
+            android:contentDescription="@string/accept_call"
+            android:padding="6dp"
+            android:src="@drawable/ic_call_accept"
+            app:layout_constraintBottom_toBottomOf="@id/call_track"
+            app:layout_constraintEnd_toEndOf="@id/call_track"
+            app:layout_constraintTop_toTopOf="@id/call_track" />
+
+        <TextView
+            android:id="@+id/call_accept_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="?attr/phoneFontCondensed"
+            android:text="@string/accept"
+            android:textSize="15sp"
+            app:layout_constraintEnd_toEndOf="@id/call_accept"
+            app:layout_constraintStart_toStartOf="@id/call_accept"
+            app:layout_constraintTop_toBottomOf="@id/call_track" />
+
+        <ImageView
+            android:id="@+id/call_right_arrow"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:contentDescription="@null"
+            android:padding="@dimen/medium_margin"
+            android:src="@drawable/ic_line_chevron_right"
+            app:layout_constraintBottom_toBottomOf="@id/call_track"
+            app:layout_constraintEnd_toStartOf="@id/call_accept"
+            app:layout_constraintHorizontal_bias="0.82"
+            app:layout_constraintStart_toEndOf="@id/call_decline"
+            app:layout_constraintTop_toTopOf="@id/call_track" />
+
+        <ImageView
+            android:id="@+id/call_draggable"
+            android:layout_width="@dimen/incoming_call_button_size"
+            android:layout_height="@dimen/incoming_call_button_size"
+            android:contentDescription="@null"
+            android:padding="20dp"
+            android:src="@drawable/ic_line_phone"
+            android:background="@drawable/circle_background"
+            android:elevation="6dp"
+            app:layout_constraintBottom_toBottomOf="@id/call_track"
+            app:layout_constraintEnd_toStartOf="@id/call_accept"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@id/call_decline"
+            app:layout_constraintTop_toTopOf="@id/call_track" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:id="@+id/dialpad_wrapper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="@dimen/medium_margin"
+        android:orientation="vertical"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:background="@color/background">
+
+        <RelativeLayout
+            android:id="@+id/dialpad_input_holder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/dialpad_close"
+                android:layout_width="@dimen/normal_icon_size"
+                android:layout_height="@dimen/normal_icon_size"
+                android:layout_alignTop="@+id/dialpad_input"
+                android:layout_alignBottom="@+id/dialpad_input"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/activity_margin"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/hide_dialpad"
+                android:elevation="@dimen/medium_margin"
+                android:padding="@dimen/medium_margin"
+                android:src="@drawable/ic_line_close" />
+
+            <org.fossify.commons.views.MyEditText
+                android:id="@+id/dialpad_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/medium_margin"
+                android:layout_marginEnd="@dimen/medium_margin"
+                android:layout_toEndOf="@id/dialpad_close"
+                android:layout_toStartOf="@+id/dialpad_clear_char"
+                android:gravity="center"
+                android:inputType="phone"
+                android:textCursorDrawable="@null"
+                android:textSize="@dimen/dialpad_text_size"
+                tools:ignore="SpUsage" />
+
+            <ImageView
+                android:id="@+id/dialpad_clear_char"
+                android:layout_width="@dimen/normal_icon_size"
+                android:layout_height="@dimen/normal_icon_size"
+                android:layout_alignTop="@+id/dialpad_input"
+                android:layout_alignBottom="@+id/dialpad_input"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/activity_margin"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:elevation="@dimen/medium_margin"
+                android:padding="@dimen/medium_margin"
+                android:src="@drawable/ic_line_backspace" />
+
+        </RelativeLayout>
+
+        <include
+            android:id="@+id/dialpad_include"
+            layout="@layout/dialpad" />
+
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/call_end"
+        android:layout_width="@dimen/call_control_button_size"
+        android:layout_height="@dimen/call_control_button_size"
+        android:layout_marginBottom="@dimen/end_call_button_margin"
+        android:contentDescription="@string/end_call"
+        android:elevation="@dimen/big_margin"
+        android:src="@drawable/ic_call_end"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:visibility="visible" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

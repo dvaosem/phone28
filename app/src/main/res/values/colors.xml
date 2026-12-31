@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ripple_foreground">#33FFFFFF</color>
+    <color name="color_missed_call">#D4694F</color>
+    <color name="color_outgoing_call">#D09A63</color>
+    <color name="color_incoming_call">#86A9B8</color>
+    <color name="call_green">#8DAF6B</color>
+    <color name="row_divider">#1AA89F91</color>
+
+    <!-- warm grey defaults, these override the values from commons -->
+    <color name="color_primary">#C4B8A5</color>
+    <color name="color_primary_dark">#A39887</color>
+    <color name="color_accent">#C4B8A5</color>
+    <color name="theme_dark_text_color">#EFEBE4</color>
+    <color name="theme_dark_background_color">#262522</color>
+    <color name="theme_light_text_color">#3A3732</color>
+    <color name="theme_light_background_color">#F5F2EC</color>
+</resources>

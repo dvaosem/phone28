@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/sheet_button"
+    android:orientation="vertical"
+    android:paddingTop="8dp">
+
+    <LinearLayout
+        android:id="@+id/duplicate_people"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:paddingHorizontal="8dp">
+
+        <TextView
+            android:id="@+id/duplicate_keep"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="?attr/phoneFontRegular"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:text="@string/duplicates_keep"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/duplicate_merge"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="?attr/phoneFontRegular"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:text="@string/duplicates_merge"
+            android:textSize="16sp" />
+    </LinearLayout>
+</LinearLayout>
