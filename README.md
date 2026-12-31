@@ -6,6 +6,8 @@ A calm phone app for Android by [dvaosem](https://dvaosem.com): recent calls, th
 
 **Download:** https://github.com/dvaosem/phone28/releases/latest/download/phone28.apk (Android 10 or newer)
 
+**Page with pictures and steps:** https://dvaosem.com/phone28/ (English and Slovak)
+
 <p>
 <img src="docs/store/1_calls.png" width="19%" alt="Recent calls and keypad">
 <img src="docs/store/2_search.png" width="19%" alt="T9 search">
@@ -35,6 +37,10 @@ Install the APK and set Phone28 as the default phone app. New versions are offer
 
 The key `app/debug.keystore` in this repository is only for tests and local builds.
 
+### Obtainium
+
+[Obtainium](https://github.com/ImranR98/Obtainium) installs and updates apps straight from GitHub. [Add Phone28 to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/dvaosem/phone28), or choose *Add App* in it and enter `https://github.com/dvaosem/phone28`.
+
 ## Origin and licence
 
 Phone28 is a modified version of [Fossify Phone](https://github.com/FossifyOrg/Phone) (commit cb71730) and the library [Fossify Commons](https://github.com/FossifyOrg/commons) 7.1.4 (folder `commons`). It is not an official Fossify app. It is made with the help of AI tools.
@@ -48,6 +54,8 @@ Licence: [GPL-3.0](LICENSE). The fonts are under the SIL OFL 1.1, the texts are 
 # Po slovensky
 
 Telefónna aplikácia pre Android: nedávne hovory, číselník a hľadanie kontaktov na jednej obrazovke.
+
+Stránka s obrázkami a postupom: https://dvaosem.com/phone28/. V Obtainium stačí pridať adresu `https://github.com/dvaosem/phone28`.
 
 ## Čo vie
 
