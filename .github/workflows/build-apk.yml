@@ -59,8 +59,9 @@ jobs:
           rm -f "$RUNNER_TEMP/release.jks"
           "$tools/apksigner" verify --min-sdk-version 29 --print-certs phone28.apk | tee certs.txt
           grep -q 6a9529c4d4c3a350520ebec9028f79a64276c0939b836ab06caaa6134ff24853 certs.txt
+      # Stores compare the version in the title with the installed one, the updater in the app reads the tag.
       - name: Release
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "build-${GITHUB_RUN_NUMBER}" phone28.apk --target "$GITHUB_SHA" --title "Phone28 build ${GITHUB_RUN_NUMBER}" --notes "$(git log -1 --pretty=%B)"
+        run: gh release create "build-${GITHUB_RUN_NUMBER}" phone28.apk --target "$GITHUB_SHA" --title "Phone28 1.0.${GITHUB_RUN_NUMBER}" --notes "$(git log -1 --pretty=%B)"
